@@ -39,4 +39,6 @@ public:
     DEFINE_PROP(bForceCameraFadeOnRespawn, bool);
     DEFINE_PROP(UIExtensions, TArray<FUIExtension>);
     DEFINE_PROP(bForceRespawnLocationInsideOfVolume, bool);
+    DEFINE_PROP(LoadingScreenWidget, TSoftClassPtr<UClass>);
+    DEFINE_PROP(bForceLTMLoadingScreenBackground, bool);
 };

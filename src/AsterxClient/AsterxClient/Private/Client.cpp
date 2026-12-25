@@ -156,31 +156,13 @@ static bool CheckPendingMatchmakingJoin()
 
 static void ResetMatchmakingOnReturn()
 {
-    auto TryCancelOnClass = [](const char* ClassName, const char* FuncName) -> bool
-    {
-        auto Cls = FindClass(ClassName);
-        if (!Cls) return false;
-        auto Fn = Cls->GetFunction(FuncName);
-        if (!Fn) return false;
-        bool bCalled = false;
-        for (int i = 0; i < TUObjectArray::Num(); i++)
-        {
-            auto Obj = TUObjectArray::GetObjectByIndex(i);
-            if (!Obj || !Obj->IsA((UClass*)Cls)) continue;
-            if (Obj->Name.ToString().find("Default__") != std::string::npos) continue;
-            struct { uint8 Pad[64]; } Params{};
-            Obj->ProcessEvent(Fn, &Params);
-            bCalled = true;
-        }
-        return bCalled;
-    };
-
-    bool bReset = TryCancelOnClass("FortMatchmakingV2", "CancelMatchmaking")
-               || TryCancelOnClass("FortMatchmakingV2", "ForceCancelMatchmaking")
-               || TryCancelOnClass("FortPartyContext", "CancelMatchmaking");
-    char Msg[128];
-    sprintf_s(Msg, "[Matchmaking] return-to-lobby reset: %s\n", bReset ? "cancelled" : "no handler found");
-    ClientLog(Msg);
+    auto PC = GetLocalController();
+    if (!PC) return;
+    auto Fn = PC->GetFunction("CancelMatchmaking");
+    if (!Fn) return;
+    uint8 CancelReason = 0;
+    PC->ProcessEvent(Fn, &CancelReason);
+    ClientLog("[Matchmaking] CancelMatchmaking called on PlayerController\n");
 }
 
 static LRESULT CALLBACK SpectateKeys(int Code, WPARAM Removed, LPARAM Param)
@@ -432,6 +414,18 @@ void Client::Init()
                         // uses the Showdown scoring HUD; other ShowdownAlt variants keep Arena HUD.
                         bool bSoloShowdown = Name.contains("ShowdownAlt_Solo") || Name.contains("Showdown_Solo");
                         Playlist->UIExtensions.Add(bSoloShowdown ? ShowdownUIExtension : ArenaUIExtension);
+
+                        if (bSoloShowdown && Playlist->HasLoadingScreenWidget())
+                        {
+                            auto& PackageName = *(FName*)(__int64(&Playlist->LoadingScreenWidget) + (VersionInfo.EngineVersion < 5.3 ? 0x10 : 0x8));
+                            auto& AssetName = *(FName*)(__int64(&Playlist->LoadingScreenWidget) + (VersionInfo.EngineVersion < 5.3 ? 0x14 : 0xC));
+                            auto& SubPathString = *(FString*)(__int64(&Playlist->LoadingScreenWidget) + (VersionInfo.EngineVersion < 5.3 ? 0x18 : 0x10));
+                            PackageName = FName();
+                            AssetName = FName();
+                            SubPathString = FString();
+                            if (Playlist->HasbForceLTMLoadingScreenBackground())
+                                Playlist->bForceLTMLoadingScreenBackground = false;
+                        }
                     }
                 }
             }
