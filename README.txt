@@ -14,15 +14,10 @@ Quick start
    double-click start.bat  (or: node index.js)
    It listens on http://127.0.0.1:3551 (change in Config\config.ini if needed).
 
-2. Deploy the DLLs into your game's binaries folder (same place as the existing
-   Asterx DLLs):
-   - Asterx.dll
-   - AsterxClient-24.20.dll
-
-3. Make sure LawinServer\Config\config.ini points the GameServer address/port at
+2. Make sure LawinServer\Config\config.ini points the GameServer address/port at
    your Asterx gameserver (default 127.0.0.1:7777).
 
-4. Launch the game, open Compete, and play Solo Cash Cup
+3. Launch the game, open Compete, and play Solo Cash Cup
    (Playlist_ShowdownAlt_Solo).
 
 What is wired
