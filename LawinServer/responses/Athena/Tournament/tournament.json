@@ -1,0 +1,756 @@
+{
+  "player": {
+    "tokens": [
+      "ARENA_Division2",
+      "ARENA_S11_Division1",
+      "Arena_S24_Division1",
+      "LGArena_S21_v2_Division1",
+      "CashCup_S24_Solo"
+    ],
+    "gameId": "Fortnite",
+    "accountId": "b7a7f61a84b044cba603cbc2db89311e",
+    "teams": {},
+    "pendingPayouts": [],
+    "pendingPenalties": {},
+    "persistentScores": {
+      "Hype": 39,
+      "Hype_S11": 0,
+      "Hype_S24_P": 30,
+      "LGHype_S21_Pv2": 3,
+      "SoloCashCup": 0,
+      "epicgames_S24_SoloCashCup": 0
+    },
+    "groupIdentity": {}
+  },
+  "scoringRuleSets": {
+    "S24_SoloCashCup_Scoring": [
+      {
+        "trackedStat": "PLACEMENT_STAT_INDEX",
+        "matchRule": "lte",
+        "rewardTiers": [
+          {
+            "keyValue": 50,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 49,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 48,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 47,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 46,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 45,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 44,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 43,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 42,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 41,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 40,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 39,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 38,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 37,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 36,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 35,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 34,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 33,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 32,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 31,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 30,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 29,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 28,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 27,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 26,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 25,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 24,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 23,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 22,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 21,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 20,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 19,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 18,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 17,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 16,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 15,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 14,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 13,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 12,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 11,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 10,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 9,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 8,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 7,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 6,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 5,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 4,
+            "pointsEarned": 1,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 3,
+            "pointsEarned": 2,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 2,
+            "pointsEarned": 4,
+            "multiplicative": false
+          },
+          {
+            "keyValue": 1,
+            "pointsEarned": 7,
+            "multiplicative": false
+          }
+        ]
+      },
+      {
+        "trackedStat": "TEAM_ELIMS_STAT_INDEX",
+        "matchRule": "gte",
+        "rewardTiers": [
+          {
+            "keyValue": 1,
+            "pointsEarned": 2,
+            "multiplicative": true
+          }
+        ]
+      }
+    ]
+  },
+  "events": [
+    {
+      "gameId": "Fortnite",
+      "eventId": "epicgames_S24_SoloCashCup",
+      "beginTime": "2026-12-25T00:00:00Z",
+      "endTime": "2026-12-25T06:00:00Z",
+      "displayDataId": "lawinserver_cup",
+      "eventGroup": "lawinseventgrouplol",
+      "announcementTime": "2026-12-24T00:00:00Z",
+      "regions": [
+        "ASIA",
+        "BR",
+        "EU",
+        "ME",
+        "NAE",
+        "NAW",
+        "OCE"
+      ],
+      "regionMappings": {},
+      "platforms": [
+        "XboxOneGDK",
+        "PS4",
+        "XCloud",
+        "Helios",
+        "Luna",
+        "XCloudMobile",
+        "XB1",
+        "XboxOne",
+        "XSX",
+        "Android",
+        "LunaMobile",
+        "PS5",
+        "HeliosMobile",
+        "GFN",
+        "Switch",
+        "GFNMobile",
+        "Windows"
+      ],
+      "platformMappings": {},
+      "appId": null,
+      "environment": null,
+      "metadata": {
+        "TeamLockType": "Window",
+        "minimumAccountLevel": 15,
+        "DisqualifyType": "Window",
+        "RegionLockType": "Window",
+        "AccountLockType": "Window"
+      },
+      "eventWindows": [
+        {
+          "eventWindowId": "epicgames_S24_SoloCashCup_Window1",
+          "eventTemplateId": "EventTemplate_S24_SoloCashCup",
+          "countdownBeginTime": "2026-12-24T23:15:00Z",
+          "beginTime": "2026-12-24T23:30:00Z",
+          "endTime": "2026-12-25T06:00:00Z",
+          "round": 0,
+          "payoutDelay": 32,
+          "isTBD": false,
+          "leaderboardId": "S24_SoloCashCup_Leaderboard",
+          "visibility": "public",
+          "teammateEligibility": "all",
+          "blackoutPeriods": [],
+          "scoreLocations": [
+            {
+              "leaderboardId": "S24_SoloCashCup_Leaderboard",
+              "leaderboardDefId": "S24_SoloCashCup_Leaderboard",
+              "scoreId": null,
+              "scoreMode": "window",
+              "isMainWindowLeaderboard": true,
+              "windowEndCondition": null
+            }
+          ],
+          "canLiveSpectate": false,
+          "requireAllTokens": [],
+          "requireAnyTokens": [],
+          "requireNoneTokensCaller": [],
+          "requireAllTokensCaller": [],
+          "requireAnyTokensCaller": [],
+          "additionalRequirements": [],
+          "regionMappings": null,
+          "metadata": {
+            "ServerReplays": false,
+            "RoundType": "Qualifiers",
+            "liveSpectateAccessToken": "WeeklyTournamentSpectator"
+          }
+        }
+      ],
+      "link": {
+        "type": "br:tournament",
+        "code": "tournament_epicgames_S24_SoloCashCup",
+        "version": 1
+      }
+    }
+  ],
+  "templates": [
+    {
+      "playlistId": "Playlist_ShowdownAlt_Solo",
+      "matchCap": 10,
+      "tiebreakerFormula": {
+        "basePointsBits": 11,
+        "components": [
+          {
+            "trackedStat": "VICTORY_ROYALE_STAT",
+            "bits": 4,
+            "aggregation": "sum",
+            "multiplier": null
+          },
+          {
+            "trackedStat": "TEAM_ELIMS_STAT_INDEX",
+            "bits": 13,
+            "aggregation": "avg",
+            "multiplier": 100
+          },
+          {
+            "trackedStat": "PLACEMENT_TIEBREAKER_STAT",
+            "bits": 14,
+            "aggregation": "avg",
+            "multiplier": 100
+          },
+          {
+            "trackedStat": "TIME_ALIVE_STAT",
+            "bits": 11,
+            "aggregation": "avg",
+            "multiplier": null
+          }
+        ]
+      },
+      "gameId": "Fortnite",
+      "eventTemplateId": "EventTemplate_S24_SoloCashCup",
+      "scoringRules": [
+        {
+          "trackedStat": "PLACEMENT_STAT_INDEX",
+          "matchRule": "lte",
+          "rewardTiers": [
+            {
+              "keyValue": 50,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 49,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 48,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 47,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 46,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 45,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 44,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 43,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 42,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 41,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 40,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 39,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 38,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 37,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 36,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 35,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 34,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 33,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 32,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 31,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 30,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 29,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 28,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 27,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 26,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 25,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 24,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 23,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 22,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 21,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 20,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 19,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 18,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 17,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 16,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 15,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 14,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 13,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 12,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 11,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 10,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 9,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 8,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 7,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 6,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 5,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 4,
+              "pointsEarned": 1,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 3,
+              "pointsEarned": 2,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 2,
+              "pointsEarned": 4,
+              "multiplicative": false
+            },
+            {
+              "keyValue": 1,
+              "pointsEarned": 7,
+              "multiplicative": false
+            }
+          ]
+        },
+        {
+          "trackedStat": "TEAM_ELIMS_STAT_INDEX",
+          "matchRule": "gte",
+          "rewardTiers": [
+            {
+              "keyValue": 1,
+              "pointsEarned": 2,
+              "multiplicative": true
+            }
+          ]
+        }
+      ],
+      "payoutTable": [],
+      "liveSessionAttributes": [],
+      "clampsToZero": false,
+      "onlyScoreTopN": null,
+      "scoringRuleSetId": "S24_SoloCashCup_Scoring"
+    }
+  ],
+  "scores": [],
+  "leaderboardDefs": [
+    {
+      "gameId": "Fortnite",
+      "leaderboardDefId": "S24_SoloCashCup_Leaderboard",
+      "leaderboardStorageId": "Fortnite_GLOBAL",
+      "leaderboardInstanceGroupingKeyFormat": "${eventId}",
+      "leaderboardInstanceIdFormat": "${windowId}",
+      "maxSessionHistorySize": 10,
+      "useIndividualScores": false,
+      "tiebreakerFormula": {
+        "basePointsBits": 11,
+        "components": [
+          {
+            "trackedStat": "VICTORY_ROYALE_STAT",
+            "bits": 4,
+            "aggregation": "sum",
+            "multiplier": null
+          },
+          {
+            "trackedStat": "TEAM_ELIMS_STAT_INDEX",
+            "bits": 13,
+            "aggregation": "avg",
+            "multiplier": 100
+          },
+          {
+            "trackedStat": "PLACEMENT_TIEBREAKER_STAT",
+            "bits": 14,
+            "aggregation": "avg",
+            "multiplier": 100
+          },
+          {
+            "trackedStat": "TIME_ALIVE_STAT",
+            "bits": 11,
+            "aggregation": "avg",
+            "multiplier": null
+          }
+        ]
+      },
+      "scoringRuleSetId": "S24_SoloCashCup_Scoring",
+      "clampsToZero": true,
+      "onlyScoreTopN": null,
+      "payoutsConfig": null,
+      "bestNTeams": null,
+      "hidePlayerScores": false,
+      "percentileAccuracy": 1,
+      "requiredPlayerListings": [],
+      "invalidScoreThreshold": null
+    }
+  ],
+  "resolvedWindowLocations": {
+    "Fortnite:epicgames_S24_SoloCashCup:epicgames_S24_SoloCashCup_Window1": [
+      "Fortnite:epicgames_S24_SoloCashCup:epicgames_S24_SoloCashCup_Window1"
+    ]
+  }
+}

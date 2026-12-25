@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lawin X Jinx - Admin</title>
+<style>
+  :root {
+    --bg: #0b0714;
+    --panel: #150e25;
+    --panel-2: #1c1331;
+    --line: #33234f;
+    --txt: #f1e9ff;
+    --muted: #a292c4;
+    --pink: #ff4fd8;
+    --cyan: #45e6ff;
+    --gold: #ffd166;
+    --green: #5cf2a8;
+    --red: #ff5c7a;
+    --purple: #9d6bff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(900px 500px at 10% -10%, rgba(157,107,255,.22), transparent 60%),
+      radial-gradient(800px 450px at 100% 0%, rgba(255,79,216,.14), transparent 55%),
+      var(--bg);
+    color: var(--txt);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    min-height: 100vh;
+    transition: background .25s ease;
+  }
+  body.theme-fncs {
+    --bg: #120628;
+    --panel: #1f0d42;
+    --panel-2: #2b1358;
+    --line: #5b21b6;
+    --pink: #f59e0b;
+    --cyan: #fde68a;
+    --gold: #d4af37;
+    --purple: #f59e0b;
+    background:
+      radial-gradient(950px 520px at 10% -10%, rgba(76,29,149,.55), transparent 60%),
+      radial-gradient(820px 460px at 100% 0%, rgba(245,158,11,.22), transparent 55%),
+      #120628;
+  }
+  body.theme-cashcup {
+    --bg: #120709;
+    --panel: #1c0b0e;
+    --panel-2: #291015;
+    --line: #7f1d1d;
+    --pink: #dc2626;
+    --cyan: #fca5a5;
+    --gold: #ffffff;
+    --purple: #dc2626;
+    background:
+      radial-gradient(950px 520px at 10% -10%, rgba(185,28,28,.40), transparent 60%),
+      radial-gradient(820px 460px at 100% 0%, rgba(255,255,255,.10), transparent 55%),
+      #120709;
+  }
+  .mode-banner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    margin-bottom: 14px;
+  }
+  .mode-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .mode-thumbs { display: flex; gap: 8px; align-items: center; }
+  .mode-thumb {
+    height: 58px; border-radius: 9px; border: 1px solid var(--line);
+    object-fit: cover; background: #000;
+  }
+  .mode-select {
+    font: inherit; color: var(--txt); background: #0f0a1c;
+    border: 1px solid var(--line); border-radius: 9px; padding: 8px 12px; font-weight: 600;
+    cursor: pointer; outline: none;
+  }
+  .mode-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .mode-btn.active {
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    border-color: #fff; color: #fff; font-weight: 700;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 22px 20px 60px; }
+  header.top {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+    justify-content: space-between; margin-bottom: 18px;
+  }
+  .brand h1 {
+    margin: 0; font-size: 26px; letter-spacing: .5px; font-weight: 800;
+    background: linear-gradient(90deg, var(--pink), var(--purple) 45%, var(--cyan));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .brand p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+  .top-right { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    border: 1px solid var(--line); background: rgba(21,14,37,.8);
+    border-radius: 999px; padding: 5px 12px; font-size: 12px; color: var(--muted);
+    font-family: Consolas, "Cascadia Code", monospace;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .dot.off { background: var(--red); box-shadow: 0 0 8px var(--red); }
+  button {
+    font: inherit; color: var(--txt); background: var(--panel-2);
+    border: 1px solid var(--line); border-radius: 9px; padding: 7px 13px;
+    cursor: pointer; transition: border-color .15s, background .15s, transform .05s;
+  }
+  button:hover { border-color: var(--purple); background: #261a41; }
+  button:active { transform: translateY(1px); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.primary {
+    background: linear-gradient(135deg, #7b3fe4, #d43bc4);
+    border-color: transparent; font-weight: 600;
+  }
+  button.primary:hover { filter: brightness(1.1); background: linear-gradient(135deg, #8a4df2, #e04ad0); }
+  button.cyan { border-color: rgba(69,230,255,.4); color: var(--cyan); }
+  button.danger { border-color: rgba(255,92,122,.45); color: var(--red); }
+  button.danger:hover { background: rgba(255,92,122,.14); border-color: var(--red); }
+  button.small { padding: 4px 9px; font-size: 12px; border-radius: 7px; }
+  input[type=text], input[type=number] {
+    font: inherit; color: var(--txt); background: #0f0a1c;
+    border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; outline: none;
+    min-width: 0;
+  }
+  input:focus { border-color: var(--purple); box-shadow: 0 0 0 2px rgba(157,107,255,.2); }
+  label.auto { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; cursor: pointer; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; margin-bottom: 14px; }
+  @media (max-width: 860px) {
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: linear-gradient(180deg, rgba(28,19,49,.92), rgba(18,12,32,.92));
+    border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  }
+  .stat .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+  .stat .value { font-size: 28px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .stat .sub { color: var(--muted); font-size: 12px; margin-top: 1px; }
+  .stat.pink .value { color: var(--pink); }
+  .stat.cyan .value { color: var(--cyan); }
+  .stat.gold .value { color: var(--gold); }
+  .stat.purple .value { color: var(--purple); }
+  .section-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 9px; }
+  .section-title h2 { margin: 0; font-size: 16px; letter-spacing: .4px; }
+  .section-title .hint { color: var(--muted); font-size: 12px; }
+  .kv { display: grid; grid-template-columns: 130px 1fr; gap: 4px 10px; font-size: 13px; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-family: Consolas, "Cascadia Code", monospace; word-break: break-all; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+  .account { margin-bottom: 14px; }
+  .account-head {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+    justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 10px;
+  }
+  .acct-name { font-size: 19px; font-weight: 800; letter-spacing: .3px; }
+  .acct-name span { font-size: 11px; font-weight: 500; color: var(--muted); margin-left: 8px; }
+  .acct-metrics { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .metric { text-align: right; }
+  .metric .m-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .9px; }
+  .metric .m-value { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .metric.big .m-value { color: var(--gold); font-size: 22px; }
+  .exact-pts { text-align: right; }
+  .exact-pts .m-value { color: var(--pink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 10px; }
+  .chip {
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 7px;
+    padding: 2px 8px; font-size: 12px; font-family: Consolas, monospace; color: var(--muted);
+  }
+  .chip.win { color: var(--gold); border-color: rgba(255,209,102,.5); }
+  .chip.top10 { color: var(--green); border-color: rgba(92,242,168,.4); }
+  .best-line { color: var(--muted); font-size: 12px; margin: 0 0 9px; }
+  .best-line b { color: var(--txt); }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 730px; }
+  th {
+    text-align: left; color: var(--muted); font-weight: 600; font-size: 11px;
+    text-transform: uppercase; letter-spacing: .7px; padding: 8px 10px; background: rgba(15,10,28,.7);
+    white-space: nowrap;
+  }
+  td { padding: 7px 10px; border-top: 1px solid rgba(51,35,79,.6); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.mono { font-family: Consolas, "Cascadia Code", monospace; font-size: 12px; }
+  td.actions { white-space: nowrap; text-align: right; }
+  td.actions button { margin-left: 4px; }
+  td.pos { color: var(--green); font-weight: 600; }
+  tr:hover td { background: rgba(74,49,120,.16); }
+  .empty { color: var(--muted); padding: 22px; text-align: center; }
+  .form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .7px; }
+  .field input { width: 150px; }
+  .field.grow { flex: 1; min-width: 170px; }
+  .field.grow input { width: 100%; }
+  .form-msg { margin-top: 9px; font-size: 12.5px; color: var(--muted); min-height: 18px; }
+  .form-msg.err { color: var(--red); }
+  .form-msg.ok { color: var(--green); }
+  .recent-list { list-style: none; margin: 10px 0 0; padding: 0; max-height: 170px; overflow: auto; font-size: 12px; }
+  .recent-list li { padding: 4px 0; border-top: 1px dashed rgba(51,35,79,.6); color: var(--muted); }
+  .recent-list li:first-child { border-top: none; }
+  .recent-list .t { color: var(--cyan); font-family: Consolas, monospace; margin-right: 6px; }
+  #toast {
+    position: fixed; right: 18px; bottom: 18px; z-index: 50;
+    display: flex; flex-direction: column; gap: 8px; align-items: flex-end; pointer-events: none;
+  }
+  .toast {
+    background: #21153a; border: 1px solid var(--purple); border-radius: 10px;
+    padding: 9px 14px; box-shadow: 0 8px 24px rgba(0,0,0,.4); font-size: 13px;
+    max-width: 420px; animation: pop .18s ease-out;
+  }
+  .toast.err { border-color: var(--red); color: #ffd7df; }
+  .toast.ok { border-color: var(--green); color: #d9ffec; }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  dialog {
+    background: var(--panel); color: var(--txt); border: 1px solid var(--purple);
+    border-radius: 14px; padding: 18px; width: min(380px, 92vw);
+    box-shadow: 0 20px 60px rgba(0,0,0,.55);
+  }
+  dialog::backdrop { background: rgba(5,2,10,.65); backdrop-filter: blur(2px); }
+  dialog h3 { margin: 0 0 10px; font-size: 16px; }
+  dialog .field { margin-bottom: 10px; }
+  dialog .field input { width: 100%; }
+  dialog .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  .muted { color: var(--muted); }
+  .mono { font-family: Consolas, "Cascadia Code", monospace; }
+  footer { margin-top: 26px; color: var(--muted); font-size: 11.5px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>Lawin X Jinx Admin</h1>
+      <p>Solo Cash Cup control room - points, matches, queue and backups</p>
+    </div>
+    <div class="top-right">
+      <span class="pill"><span id="liveDot" class="dot"></span><span id="liveText">connecting</span></span>
+      <span class="pill" id="serverMeta">-</span>
+      <button id="refreshBtn" class="cyan">Refresh</button>
+      <label class="auto"><input type="checkbox" id="autoRefresh" checked> auto 5s</label>
+    </div>
+  </header>
+
+  <div id="errorBanner" class="card" style="display:none; border-color: var(--red); margin-bottom: 12px;">
+    <b style="color: var(--red)">Backend unreachable:</b> <span id="errorText" class="mono"></span>
+  </div>
+
+  <div class="card mode-banner">
+    <div class="mode-left">
+      <div class="mode-thumbs">
+        <img id="modeBannerImg" class="mode-thumb" src="/images/cashcup_red_banner.jpg" alt="Tournament Banner">
+        <img id="modeLoadingImg" class="mode-thumb" src="/images/fncs_loading_screen.jpg" alt="Loading Screen" style="display:none;">
+      </div>
+      <div>
+        <div class="label" style="color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;">Active Tournament Mode</div>
+        <div id="modeTitle" style="font-size:18px;font-weight:800;">Solo Cash Cup</div>
+        <div id="modeDesc" class="muted" style="font-size:12px;">-</div>
+      </div>
+    </div>
+    <div class="mode-pills">
+      <select id="tournamentModeSelect" class="mode-select" aria-label="Tournament Mode">
+        <option value="solo_fncs">Solo FNCS (Purple / Gold)</option>
+        <option value="solo_cash_cup">Solo Cash Cup (Red / White)</option>
+      </select>
+      <button id="btnModeFncs" class="mode-btn">Solo FNCS</button>
+      <button id="btnModeCashCup" class="mode-btn">Solo Cash Cup</button>
+    </div>
+  </div>
+
+  <div class="grid-4">
+    <div class="card stat pink">
+      <div class="label">Accounts</div>
+      <div class="value" id="statAccounts">-</div>
+      <div class="sub" id="statStoreUpdated">points.json</div>
+    </div>
+    <div class="card stat cyan">
+      <div class="label">Matches played</div>
+      <div class="value" id="statMatches">-</div>
+      <div class="sub" id="statCap">cap 10 per account</div>
+    </div>
+    <div class="card stat gold">
+      <div class="label">Points awarded</div>
+      <div class="value" id="statPoints">-</div>
+      <div class="sub" id="statPointsSub">placement + 2 per elimination</div>
+    </div>
+    <div class="card stat purple">
+      <div class="label">Queue</div>
+      <div class="value" id="statQueue" style="font-size: 18px; line-height: 1.7;">-</div>
+      <div class="sub" id="statQueueSub">-</div>
+      <div style="display:flex; gap:6px; margin-top:8px;">
+        <button id="queueTournamentBtn" class="small cyan" title="Force the next gameserver launch into Solo Cash Cup">Tournament</button>
+        <button id="queueArenaBtn" class="small" title="Force the next gameserver launch into Arena">Arena</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="section-title" style="margin-top:0">
+        <h2>Cash Cup store</h2>
+        <span class="hint">persisted immediately on every change</span>
+      </div>
+      <div class="kv">
+        <div class="k">Event</div><div class="v" id="kvEvent">-</div>
+        <div class="k">Window</div><div class="v" id="kvWindow">-</div>
+        <div class="k">Updated</div><div class="v" id="kvUpdated">-</div>
+        <div class="k">Store file</div><div class="v" id="kvPath">-</div>
+        <div class="k">Undo stack</div><div class="v" id="kvUndo">-</div>
+      </div>
+      <div class="toolbar">
+        <button id="undoBtn" title="Undo the last admin change">Undo last change</button>
+        <button id="reloadBtn" class="cyan" title="Re-read points.json from disk">Reload from disk</button>
+        <button id="backupPointsBtn" title="Copy points.json into backups/">Backup points</button>
+        <button id="backupSrcBtn" title="Copy backend src/ into backups/">Backup src</button>
+        <button id="exportBtn" title="Download points.json">Export points.json</button>
+        <button id="resetAllBtn" class="danger" title="Wipe every account">Reset all</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title" style="margin-top:0">
+        <h2>Add match manually</h2>
+        <span class="hint">same scoring + 10-match cap as game reports</span>
+      </div>
+      <form id="addForm">
+        <div class="form-row">
+          <div class="field grow"><label>Account ID</label><input id="addAccount" type="text" placeholder="ThankYouJinx" autocomplete="off"></div>
+          <div class="field"><label>Placement</label><input id="addPlace" type="number" min="1" max="100" value="1"></div>
+          <div class="field"><label>Eliminations</label><input id="addElims" type="number" min="0" max="1000" value="0"></div>
+        </div>
+        <div class="form-row" style="margin-top:10px">
+          <div class="field grow"><label>Match ID (optional)</label><input id="addMatchId" type="text" placeholder="admin-manual-1" autocomplete="off"></div>
+          <button type="submit" class="primary">Log match</button>
+        </div>
+        <div id="addMsg" class="form-msg"></div>
+      </form>
+      <div class="section-title" style="margin-bottom:0">
+        <h2 style="font-size:14px">Recent admin actions</h2>
+      </div>
+      <ul id="recentList" class="recent-list"></ul>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>Accounts</h2>
+    <span class="hint" id="accountsHint">-</span>
+  </div>
+  <div id="accounts"></div>
+
+  <footer>
+    Loopback only (127.0.0.1 / ::1). Changes write directly to CashCup/points.json and rebuild the leaderboard.
+  </footer>
+</div>
+
+<dialog id="editDialog">
+  <form method="dialog" id="editForm">
+    <h3>Edit match</h3>
+    <p class="muted mono" id="editMatchLabel" style="margin:0 0 12px; font-size:12px; word-break:break-all;"></p>
+    <div class="field"><label>Placement</label><input id="editPlace" type="number" min="1" max="100" required></div>
+    <div class="field"><label>Eliminations</label><input id="editElims" type="number" min="0" max="1000" required></div>
+    <div class="dialog-actions">
+      <button type="button" id="editCancel">Cancel</button>
+      <button type="submit" class="primary" id="editSave">Save match</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  let lastOverview = null;
+  let timer = null;
+  let busy = false;
+  let editing = null; // { accountId, matchId }
+
+  function esc(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function toast(message, kind) {
+    const el = document.createElement("div");
+    el.className = "toast " + (kind || "");
+    el.textContent = message;
+    $("toast").appendChild(el);
+    setTimeout(() => el.remove(), 3600);
+  }
+
+  function fmtTime(iso) {
+    if (!iso) return "-";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleString() + " (" + d.toISOString().slice(11, 19) + "Z)";
+  }
+
+  function fmtUptime(seconds) {
+    seconds = Math.max(0, Math.floor(seconds || 0));
+    const h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60), s = seconds % 60;
+    return (h ? h + "h " : "") + (h || m ? m + "m " : "") + s + "s";
+  }
+
+  async function api(url, options) {
+    const res = await fetch(url, Object.assign({ cache: "no-store" }, options || {}));
+    let body = null;
+    try { body = await res.json(); } catch (_) {}
+    if (!res.ok || !body || body.ok === false) {
+      const err = new Error((body && (body.error || body.message)) || ("HTTP " + res.status));
+      err.status = res.status;
+      err.body = body;
+      throw err;
+    }
+    return body;
+  }
+
+  function postJson(url, payload) {
+    return api(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload || {})
+    });
+  }
+
+  function setLive(ok, text) {
+    $("liveDot").classList.toggle("off", !ok);
+    $("liveText").textContent = text;
+  }
+
+  function renderOverview(data) {
+    lastOverview = data;
+    const cc = data.cashCup;
+    const srv = data.server;
+
+    setLive(true, "live - pid " + srv.pid);
+    $("serverMeta").textContent = "port " + srv.port + " | node " + srv.node + " | up " + fmtUptime(srv.uptimeSeconds);
+
+    $("statAccounts").textContent = cc.accounts;
+    $("statStoreUpdated").textContent = "updated " + fmtTime(cc.updatedAt);
+    $("statMatches").textContent = cc.gamesPlayed;
+    $("statCap").textContent = "cap " + cc.maxMatches + " per account";
+    $("statPoints").textContent = cc.pointsEarned;
+    const q = data.queue || {};
+    $("statQueue").textContent = q.isCashCup ? (cc.tournamentConfig ? cc.tournamentConfig.label.toUpperCase() : "TOURNAMENT") : "normal";
+    $("statQueueSub").textContent = (q.playlist || "-") + (q.accountId ? " | " + q.accountId : "");
+
+    const cfg = cc.tournamentConfig || {};
+    const modeId = cc.tournamentMode || "solo_cash_cup";
+    const isFncs = modeId === "solo_fncs";
+    document.body.classList.toggle("theme-fncs", isFncs);
+    document.body.classList.toggle("theme-cashcup", !isFncs);
+    $("tournamentModeSelect").value = modeId;
+    $("btnModeFncs").classList.toggle("active", isFncs);
+    $("btnModeCashCup").classList.toggle("active", !isFncs);
+    $("modeTitle").textContent = cfg.label || (isFncs ? "Solo FNCS" : "Solo Cash Cup");
+    $("modeDesc").textContent = cfg.flavorDescription || "";
+    $("statPointsSub").textContent = isFncs
+      ? "exact Solo FNCS placement + 2 per elimination"
+      : "60-pt stacked win + 2 per elimination";
+    if (cfg.assets) {
+      $("modeBannerImg").src = cfg.assets.banner.replace(/^https?:\/\/[^/]+/, "");
+      if (isFncs && cfg.assets.loadingScreen) {
+        $("modeLoadingImg").src = cfg.assets.loadingScreen.replace(/^https?:\/\/[^/]+/, "");
+        $("modeLoadingImg").style.display = "block";
+      } else {
+        $("modeLoadingImg").style.display = "none";
+      }
+    }
+
+    $("kvEvent").textContent = cc.eventId;
+    $("kvWindow").textContent = cc.eventWindowId;
+    $("kvUpdated").textContent = fmtTime(cc.updatedAt);
+    $("kvPath").textContent = cc.storePath;
+    $("kvUndo").textContent = cc.canUndo ? (cc.undoCount + " step(s) available") : "empty";
+    $("undoBtn").disabled = !cc.canUndo;
+
+    const list = data.recentActions || [];
+    $("recentList").innerHTML = list.length
+      ? list.slice(0, 12).map(item => {
+          const t = esc((item.time || "").slice(11, 19));
+          return "<li><span class='t'>" + t + "</span>" + esc(item.action) + "</li>";
+        }).join("")
+      : "<li>No admin actions since the backend started.</li>";
+
+    const accounts = data.accounts || [];
+    $("accountsHint").textContent = accounts.length
+      ? accounts.length + " account(s) - sorted by points"
+      : "nothing recorded yet";
+
+    if (!accounts.length) {
+      $("accounts").innerHTML = "<div class='card empty'>No Cash Cup accounts in points.json yet. Play a game or log a match above.</div>";
+      return;
+    }
+
+    $("accounts").innerHTML = accounts.map(acc => {
+      const history = (acc.placementHistory || []).slice().reverse();
+      const chips = (acc.placements || []).map((place, index) => {
+        const cls = place === 1 ? " win" : place <= 10 ? " top10" : "";
+        return "<span class='chip" + cls + "' title='match " + (index + 1) + "'>#" + esc(place) + "</span>";
+      }).join("");
+      const best = acc.bestMatch
+        ? "<b>#" + esc(acc.bestMatch.placement) + "</b>, " + esc(acc.bestMatch.eliminations) + " elims, <b>+" + esc(acc.bestMatch.pointsEarned) + "</b> pts"
+        : "<span class='muted'>none</span>";
+      const rows = history.map(m => {
+        const place = Number(m.placement) || 0;
+        return "<tr>" +
+          "<td class='mono'>" + esc(m.matchId) + "</td>" +
+          "<td class='" + (place === 1 ? "pos" : "") + "'>#" + esc(place) + "</td>" +
+          "<td>" + esc(m.eliminations) + "</td>" +
+          "<td>+" + esc(m.placementPoints != null ? m.placementPoints : "-") + "</td>" +
+          "<td>+" + esc(m.eliminationPoints != null ? m.eliminationPoints : "-") + "</td>" +
+          "<td><b>+" + esc(m.pointsEarned) + "</b></td>" +
+          "<td>" + esc(m.pointsTotal != null ? m.pointsTotal : "-") + "</td>" +
+          "<td class='mono'>" + esc(fmtTime(m.endTime)) + "</td>" +
+          "<td class='actions'>" +
+            "<button class='small cyan' data-action='edit' data-account='" + esc(acc.accountId) + "' data-match='" + esc(m.matchId) + "' data-place='" + esc(m.placement) + "' data-elims='" + esc(m.eliminations) + "'>Edit</button>" +
+            "<button class='small danger' data-action='remove' data-account='" + esc(acc.accountId) + "' data-match='" + esc(m.matchId) + "'>Remove</button>" +
+          "</td>" +
+        "</tr>";
+      }).join("");
+
+      return "<div class='card account'>" +
+        "<div class='account-head'>" +
+          "<div>" +
+            "<div class='acct-name'>" + esc(acc.accountId) + "<span>rank #" + esc(acc.rank) + " of " + esc(acc.totalPlayers) + "</span></div>" +
+            "<div class='muted' style='font-size:12px;margin-top:2px'>last updated " + esc(fmtTime(acc.lastUpdated)) + "</div>" +
+          "</div>" +
+          "<div class='acct-metrics'>" +
+            "<div class='metric'><div class='m-label'>Matches</div><div class='m-value'>" + esc(acc.gamesPlayed) + " / " + esc(cc.maxMatches) + "</div></div>" +
+            "<div class='metric'><div class='m-label'>Eliminations</div><div class='m-value'>" + esc(acc.eliminations) + "</div></div>" +
+            "<div class='metric exact-pts'><div class='m-label'>Points</div><div class='m-value'>" + esc(acc.pointsEarned) + "</div></div>" +
+            "<button class='small danger' data-action='reset-account' data-account='" + esc(acc.accountId) + "'>Reset account</button>" +
+          "</div>" +
+        "</div>" +
+        "<div class='chips'>" + (chips || "<span class='muted'>no placements</span>") + "</div>" +
+        "<div class='best-line'>Best match: " + best + " | " + esc(acc.gamesPlayed) + " of " + esc(cc.maxMatches) + " matches used, " + esc(Math.max(0, cc.maxMatches - acc.gamesPlayed)) + " left</div>" +
+        "<div class='table-wrap'><table>" +
+          "<thead><tr><th>Match ID</th><th>Place</th><th>Elims</th><th>Place pts</th><th>Elim pts</th><th>Match pts</th><th>Total</th><th>Ended</th><th></th></tr></thead>" +
+          "<tbody>" + rows + "</tbody>" +
+        "</table></div>" +
+      "</div>";
+    }).join("");
+  }
+
+  async function refresh() {
+    if (busy) return;
+    busy = true;
+    try {
+      const data = await api("/admin/api/overview");
+      $("errorBanner").style.display = "none";
+      renderOverview(data);
+    } catch (err) {
+      setLive(false, "offline");
+      $("errorBanner").style.display = "block";
+      $("errorText").textContent = err.message;
+    } finally {
+      busy = false;
+    }
+  }
+
+  async function runAction(fn, okMessage) {
+    try {
+      const result = await fn();
+      if (okMessage) toast(typeof okMessage === "function" ? okMessage(result) : okMessage, "ok");
+      await refresh();
+      return result;
+    } catch (err) {
+      toast(err.message || "request failed", "err");
+      return null;
+    }
+  }
+
+  async function switchTournamentMode(mode) {
+    await runAction(
+      () => postJson("/admin/api/set-tournament-mode", { mode }),
+      r => "Tournament mode: " + (r.tournamentConfig ? r.tournamentConfig.label : mode)
+    );
+  }
+  $("tournamentModeSelect").addEventListener("change", ev => switchTournamentMode(ev.target.value));
+  $("btnModeFncs").addEventListener("click", () => switchTournamentMode("solo_fncs"));
+  $("btnModeCashCup").addEventListener("click", () => switchTournamentMode("solo_cash_cup"));
+
+  $("queueTournamentBtn").addEventListener("click", () =>
+    runAction(
+      () => postJson("/admin/api/set-mode", { mode: "tournament" }),
+      r => "Queue mode: " + (r.queue && r.queue.isCashCup ? (r.queue.tournamentLabel || "TOURNAMENT") : "normal")
+    )
+  );
+  $("queueArenaBtn").addEventListener("click", () =>
+    runAction(
+      () => postJson("/admin/api/set-mode", { mode: "arena" }),
+      r => "Queue mode: " + (r.queue && r.queue.isCashCup ? "CASH CUP" : "normal")
+    )
+  );
+
+  // Account table buttons
+  $("accounts").addEventListener("click", async ev => {
+    const btn = ev.target.closest("button[data-action]");
+    if (!btn) return;
+    const action = btn.dataset.action;
+    const accountId = btn.dataset.account;
+    const matchId = btn.dataset.match;
+
+    if (action === "edit") {
+      editing = { accountId, matchId };
+      $("editMatchLabel").textContent = accountId + " / " + matchId;
+      $("editPlace").value = btn.dataset.place;
+      $("editElims").value = btn.dataset.elims;
+      $("editDialog").showModal();
+      return;
+    }
+
+    if (action === "remove") {
+      if (!confirm("Remove match " + matchId + " from " + accountId + "?\nPoints and placement are recalculated; this is undoable."))
+        return;
+      const result = await runAction(
+        () => postJson("/admin/api/remove-match", { accountId, matchId }),
+        r => "Removed " + r.removed.matchId + " (+" + r.removed.pointsEarned + " pts)"
+      );
+      if (result) toast("Leaderboard updated", "ok");
+      return;
+    }
+
+    if (action === "reset-account") {
+      if (!confirm("Reset ALL points and matches for " + accountId + "?\nThis is undoable while the backend stays up."))
+        return;
+      await runAction(
+        () => postJson("/admin/api/reset-account", { accountId }),
+        "Reset " + accountId
+      );
+    }
+  });
+
+  // Edit dialog
+  $("editCancel").addEventListener("click", () => $("editDialog").close());
+  $("editForm").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    if (!editing) return;
+    const placement = Number($("editPlace").value);
+    const eliminations = Number($("editElims").value);
+    $("editDialog").close();
+    await runAction(
+      () => postJson("/admin/api/edit-match", { accountId: editing.accountId, matchId: editing.matchId, placement, eliminations }),
+      r => "Saved #" + r.record.placement + " / " + r.record.eliminations + " elims -> +" + r.record.pointsEarned + " pts"
+    );
+    editing = null;
+  });
+
+  // Add match
+  $("addForm").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const msg = $("addMsg");
+    msg.className = "form-msg";
+    msg.textContent = "Saving...";
+    try {
+      const body = {
+        accountId: $("addAccount").value.trim(),
+        placement: Number($("addPlace").value),
+        eliminations: Number($("addElims").value)
+      };
+      const matchId = $("addMatchId").value.trim();
+      if (matchId) body.matchId = matchId;
+      const r = await postJson("/admin/api/add-match", body);
+      msg.className = "form-msg ok";
+      msg.textContent = "Logged " + r.matchId + " for " + r.accountId + ": #" + r.record.placement + ", " +
+        r.record.eliminations + " elims = +" + r.pointsEarned + " pts (total " + r.account.pointsEarned + ", " +
+        r.account.gamesPlayed + "/" + r.account.maxMatches + " matches).";
+      toast("Match logged: +" + r.pointsEarned + " pts", "ok");
+      await refresh();
+    } catch (err) {
+      msg.className = "form-msg err";
+      msg.textContent = err.message;
+      toast(err.message, "err");
+    }
+  });
+
+  // Toolbar
+  $("refreshBtn").addEventListener("click", refresh);
+  $("undoBtn").addEventListener("click", () =>
+    runAction(() => postJson("/admin/api/undo", {}), r => "Undone: " + r.label));
+  $("reloadBtn").addEventListener("click", () => {
+    if (!confirm("Re-read points.json from disk? Unsaved in-memory edits (if any) will be replaced.")) return;
+    runAction(() => postJson("/admin/api/reload", {}), "Reloaded points.json from disk");
+  });
+  $("backupPointsBtn").addEventListener("click", () =>
+    runAction(() => postJson("/admin/api/backup", { target: "points" }), r => "Backed up points -> " + r.path));
+  $("backupSrcBtn").addEventListener("click", () =>
+    runAction(() => postJson("/admin/api/backup", { target: "src" }), r => "Backed up src -> " + r.path));
+  $("exportBtn").addEventListener("click", () => { window.location.href = "/admin/api/export"; });
+  $("resetAllBtn").addEventListener("click", async () => {
+    const typed = prompt("This wipes EVERY account and match in points.json (undoable until backend restart).\nType RESET to continue:");
+    if (typed !== "RESET") return;
+    const res = await runAction(() => postJson("/admin/api/reset-all", { confirm: true }), "All accounts reset");
+    if (res) toast("points.json is now empty", "ok");
+  });
+
+  // Auto refresh
+  function setAuto() {
+    if (timer) clearInterval(timer);
+    timer = null;
+    if ($("autoRefresh").checked)
+      timer = setInterval(refresh, 5000);
+  }
+  $("autoRefresh").addEventListener("change", setAuto);
+
+  refresh();
+  setAuto();
+})();
+</script>
+</body>
+</html>
