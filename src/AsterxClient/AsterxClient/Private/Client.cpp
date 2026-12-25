@@ -346,11 +346,6 @@ void ClientThread()
 
         InstallSpectateKeys();
 
-        {
-            const bool bShowCustom = ClientOverlay::IsTournamentMode() && IsFortniteLoadingScreenVisible();
-            LoadingOverlay::SetState(bShowCustom, ClientOverlay::IsFncsMode());
-        }
-
         static ULONGLONG NextJoinPoll = 0;
         if (GetTickCount64() >= NextJoinPoll)
         {
@@ -393,7 +388,6 @@ void ClientThread()
 void Client::Init()
 {
     RevealMap();
-    LoadingOverlay::Init();
 
     UEngine::GetEngine()->GameViewport->ViewportConsole = UGameplayStatics::SpawnObject(UEngine::GetEngine()->ConsoleClass, UEngine::GetEngine()->GameViewport);
 
