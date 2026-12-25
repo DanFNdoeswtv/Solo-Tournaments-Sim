@@ -58,3 +58,5 @@ DLL SHA-256
 -----------
 592112E1B7ECE84A6E0D30049D5BA25C36AB7644EEA1F2E2113930FA5F470E6C  Asterx.dll
 9D9957D2733EE2FDA05CC7643EA4DE9051BEDC47A40E5BEBE9C7FB35DFBF7DCA  AsterxClient-24.20.dll
+If u would like to contact me abt any bugs dont bother cuz i dont know what std::cout does but if you REALLY want to contact me my discord is danfn1234
+
