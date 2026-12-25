@@ -47,8 +47,12 @@ static bool IsLoaded(const UObject* Object, int32 Index)
 static void (*UpdateCounter)(UObject*) = nullptr;
 static bool bTournament = false;
 static std::atomic<bool> bSyncedTournament{ false };
+static std::atomic<bool> bSyncedFncs{ false };
 static std::atomic<int32> SyncedTotal{ -1 };
 static std::atomic<bool> bSyncStarted{ false };
+
+bool ClientOverlay::IsTournamentMode() { return bSyncedTournament.load(); }
+bool ClientOverlay::IsFncsMode() { return bSyncedFncs.load(); }
 
 static bool ReadTournament()
 {
@@ -149,6 +153,9 @@ static void SyncThread()
                     ++FlagPos;
                 bFlagCashCup = State.compare(FlagPos, 4, "true") == 0;
             }
+            const std::string ModeName = JsonStringField(State, "tournamentMode");
+            bSyncedFncs.store(ModeName == "solo_fncs");
+
             bool bShowdown = bFlagCashCup || PlaylistName == "Playlist_ShowdownAlt_Solo" || PlaylistName == "Playlist_Showdown_Solo";
             if (bSyncedTournament.exchange(bShowdown) != bShowdown)
                 ClientLog(bShowdown ? "[CashCup] backend queue: Playlist_ShowdownAlt_Solo (tournament mode)\n" : "[CashCup] backend queue: other playlist (arena mode)\n");

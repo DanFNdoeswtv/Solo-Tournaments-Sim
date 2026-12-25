@@ -4,6 +4,7 @@
 #include "../Public/FortPlayerControllerAthena.h"
 #include "../Public/FortPlaylistAthena.h"
 #include "../Public/Overlay.h"
+#include "../Public/LoadingOverlay.h"
 #include <atomic>
 #include <share.h>
 #include <string>
@@ -263,6 +264,33 @@ static void InstallSpectateKeys()
     }
 }
 
+static bool IsFortniteLoadingScreenVisible()
+{
+    static UClass* GlobalUIClass = nullptr;
+    static UFunction* IsShowingFn = nullptr;
+    if (!GlobalUIClass)
+    {
+        GlobalUIClass = (UClass*)FindClass("FortGlobalUIContext");
+        if (GlobalUIClass)
+            IsShowingFn = GlobalUIClass->GetFunction("IsCurrentlyShowingLoadingScreen");
+    }
+    if (!GlobalUIClass || !IsShowingFn)
+        return false;
+
+    for (int i = 0; i < TUObjectArray::Num(); i++)
+    {
+        auto Obj = TUObjectArray::GetObjectByIndex(i);
+        if (!Obj || !Obj->IsA(GlobalUIClass))
+            continue;
+        if (Obj->Name.ToString().find("Default__") != std::string::npos)
+            continue;
+        bool bShowing = false;
+        Obj->ProcessEvent(IsShowingFn, &bShowing);
+        return bShowing;
+    }
+    return false;
+}
+
 void ClientThread()
 {
     bool bPressed = false;
@@ -289,6 +317,11 @@ void ClientThread()
         }
 
         InstallSpectateKeys();
+
+        {
+            const bool bShowCustom = ClientOverlay::IsTournamentMode() && IsFortniteLoadingScreenVisible();
+            LoadingOverlay::SetState(bShowCustom, ClientOverlay::IsFncsMode());
+        }
 
         static ULONGLONG NextJoinPoll = 0;
         if (GetTickCount64() >= NextJoinPoll)
@@ -332,6 +365,7 @@ void ClientThread()
 void Client::Init()
 {
     RevealMap();
+    LoadingOverlay::Init();
 
     UEngine::GetEngine()->GameViewport->ViewportConsole = UGameplayStatics::SpawnObject(UEngine::GetEngine()->ConsoleClass, UEngine::GetEngine()->GameViewport);
 

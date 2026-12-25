@@ -22,6 +22,7 @@
     <ClInclude Include="..\SDK\TargetBuild.h" />
     <ClInclude Include="AsterxClient\Public\Client.h" />
     <ClInclude Include="AsterxClient\Public\Overlay.h" />
+    <ClInclude Include="AsterxClient\Public\LoadingOverlay.h" />
     <ClInclude Include="AsterxClient\Public\FortPlayerControllerAthena.h" />
     <ClInclude Include="AsterxClient\Public\FortPlaylistAthena.h" />
     <ClInclude Include="pch.h" />
@@ -29,6 +30,7 @@
   <ItemGroup>
     <ClCompile Include="AsterxClient\Private\Client.cpp" />
     <ClCompile Include="AsterxClient\Private\Overlay.cpp" />
+    <ClCompile Include="AsterxClient\Private\LoadingOverlay.cpp" />
     <ClCompile Include="AsterxClient\Private\dllmain.cpp" />
     <ClCompile Include="AsterxClient\Private\hde64.cpp" />
     <ClCompile Include="AsterxClient\Private\Hooking.cpp" />
