@@ -157,13 +157,35 @@ static bool CheckPendingMatchmakingJoin()
 
 static void ResetMatchmakingOnReturn()
 {
-    auto PC = GetLocalController();
-    if (!PC) return;
-    auto Fn = PC->GetFunction("CancelMatchmaking");
-    if (!Fn) return;
-    uint8 CancelReason = 0;
-    PC->ProcessEvent(Fn, &CancelReason);
-    ClientLog("[Matchmaking] CancelMatchmaking called on PlayerController\n");
+    auto CallOnInstances = [](const char* ClassName, const char* FuncName, void* Params) -> bool
+    {
+        auto Cls = FindClass(ClassName);
+        if (!Cls) return false;
+        auto Fn = Cls->GetFunction(FuncName);
+        if (!Fn) return false;
+        bool bCalled = false;
+        for (int i = 0; i < TUObjectArray::Num(); i++)
+        {
+            auto Obj = TUObjectArray::GetObjectByIndex(i);
+            if (!Obj || !Obj->IsA((UClass*)Cls)) continue;
+            if (Obj->Name.ToString().find("Default__") != std::string::npos) continue;
+            Obj->ProcessEvent(Fn, Params);
+            bCalled = true;
+        }
+        return bCalled;
+    };
+
+    bool bFalse = false;
+    bool b1 = CallOnInstances("FortMatchmakingContext", "CancelMatchmaking", nullptr);
+    bool b2 = CallOnInstances("FortMatchmakingContext", "RequestUtilityToCancelMatchmaking", nullptr);
+    CallOnInstances("FortMatchmakingContext", "SetMatchmakingFlowActive", &bFalse);
+
+    struct { bool bSuccess; UObject* Playlist; } FinishParams{ false, nullptr };
+    bool b3 = CallOnInstances("AthenaLobbyMatchmakingPlay_C", "OnMatchmakingFinishedBlueprint", &FinishParams);
+
+    char Msg[160];
+    sprintf_s(Msg, "[Matchmaking] lobby reset: ctx=%d util=%d widget=%d\n", (int)b1, (int)b2, (int)b3);
+    ClientLog(Msg);
 }
 
 static LRESULT CALLBACK SpectateKeys(int Code, WPARAM Removed, LPARAM Param)
@@ -175,12 +197,18 @@ static LRESULT CALLBACK SpectateKeys(int Code, WPARAM Removed, LPARAM Param)
             JoinServer("matchmaking");
 
         static bool bWasOnServer = false;
+        static ULONGLONG LobbyResetAt = 0;
         auto World = UWorld::GetWorld();
         auto Driver = World ? World->GetOffset("NetDriver") : (uint32)-1;
         bool bOnServer = Driver != (uint32)-1 && *(void**)(__int64(World) + Driver);
-        if (bWasOnServer && !bOnServer && GetLocalController())
-            ResetMatchmakingOnReturn();
+        if (bWasOnServer && !bOnServer)
+            LobbyResetAt = GetTickCount64() + 1200;
         bWasOnServer = bOnServer;
+        if (LobbyResetAt && !bOnServer && GetTickCount64() >= LobbyResetAt && GetLocalController())
+        {
+            LobbyResetAt = 0;
+            ResetMatchmakingOnReturn();
+        }
         static ULONGLONG NextInstall = 0;
         static bool bInstalled = false;
         if (!bInstalled && GetTickCount64() >= NextInstall)
