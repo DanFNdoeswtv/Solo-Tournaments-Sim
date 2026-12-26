@@ -612,6 +612,68 @@ static std::string DescribeContainer(ABuildingContainer* Container)
     return Name;
 }
 
+static void AddChestMythic(TArray<FFortItemEntry*>& LootDrops, ABuildingContainer* Container)
+{
+    if (FConfiguration::ChestMythicChance <= 0.f || !RollPercent(FConfiguration::ChestMythicChance))
+        return;
+
+    auto Name = DescribeContainer(Container);
+    if (Name.find("ammo") != std::string::npos || (Name.find("chest") == std::string::npos && Name.find("treasure") == std::string::npos))
+        return;
+
+    static const char* MythicNames[] = {
+        "WID_Shotgun_RadicalPump_Athena_UR",
+        "WID_Assault_Radical_CoreAR_Athena_UR",
+        "WID_Assault_PastaRipper_Athena_MMObj",
+        "WID_Pistol_Muster_Athena_UR",
+        "WID_Muster_ShockwaveMace_Mythic",
+        "WID_Assault_RedDotAR_Athena_UR_TheFoundation",
+        "WID_Assault_RedDotBurstAR_Athena_UR_Slone",
+        "WID_SMG_CoreSMG_Athena_UR_IOBrute",
+        "WID_SMG_CoreSMG_Athena_UR",
+        "WID_SMG_Recoil_Athena_UR",
+        "WID_Assault_CoreAR_Athena_UR",
+        "WID_Shotgun_Charge_Athena_UR_Ore_T03",
+        "WID_Launcher_Shockwave_Athena_UR_Ore_T03",
+        "WID_Assault_SemiAuto_Athena_UR_Ore_T03",
+        "WID_Boss_MidasDrumGun",
+        "WID_Boss_Adventure_AR",
+        "WID_Boss_Adventure_GH",
+        "WID_Athena_BottomlessChugJug",
+        "WID_Melee_Katana_SR",
+        "WID_Sniper_NoScope_ExSword_Athena_UR_EmblemBoss"
+    };
+
+    static std::vector<UFortItemDefinition*> Pool;
+    static bool bScanned = false;
+    if (!bScanned)
+    {
+        bScanned = true;
+        for (int32 i = 0; i < TUObjectArray::Num(); i++)
+        {
+            auto Obj = TUObjectArray::GetObjectByIndex(i);
+            if (!Obj || !Obj->IsA<UFortItemDefinition>())
+                continue;
+            std::string ObjName = Obj->Name.ToString().c_str();
+            for (const char* Target : MythicNames)
+            {
+                if (ObjName == Target)
+                {
+                    Pool.push_back((UFortItemDefinition*)Obj);
+                    break;
+                }
+            }
+        }
+        Bots::Log("[Loot] chest mythic pool: %d items loaded\n", (int)Pool.size());
+    }
+
+    if (Pool.empty())
+        return;
+
+    auto Pick = Pool[rand() % (int)Pool.size()];
+    LootDrops.Add(AFortInventory::MakeItemEntry(Pick, 1, 0));
+}
+
 static void SetGold(TArray<FFortItemEntry*>& LootDrops, ABuildingContainer* Container)
 {
     auto Name = DescribeContainer(Container);
@@ -704,6 +766,7 @@ bool UFortLootPackage::SpawnLootHook(ABuildingContainer* Container)
 
     UFortLootPackage::ChooseLootForContainer(LootDrops, RealTierGroup, -1, GameMode->GameState->WorldLevel, Container);
     AddAmmoBoxExtras(LootDrops, Container, RealTierGroup);
+    AddChestMythic(LootDrops, Container);
     SetGold(LootDrops, Container);
 
     for (auto& LootDrop : LootDrops)

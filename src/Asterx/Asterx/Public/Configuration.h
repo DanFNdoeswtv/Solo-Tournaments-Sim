@@ -86,6 +86,7 @@ struct FConfiguration
     static inline float LootKatanaChance = 6.f; // % of weapons
     static inline float LootThunderShotgunChance = 35.f; // % of shotguns
     static inline float LootOGGunChance = 30.f; // % of compatible non-legendary weapons, 0 = off
+    static inline float ChestMythicChance = 12.f; // % per chest to also drop a mythic
     static inline auto bInfiniteAmmo = false;
     static inline int AmmoBoxSniperChance = 45; // %
     static inline int AmmoBoxSniperMin = 4;
